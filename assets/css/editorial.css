@@ -1,4 +1,4 @@
-/* Editorial pages share the original site's typography, colors and navigation. */
+/* Editorial pages share the site's typography, optical palette and navigation. */
 .editorial-hero {
   position: relative;
   isolation: isolate;
@@ -204,4 +204,28 @@
   .article-neighbors > * { display: block; }
   .article-neighbors > * + * { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
   .reading-article { padding-bottom: 45px; }
+}
+
+/* Color accents stay outside long-form body text. */
+.editorial-hero{background:var(--navy)}
+.editorial-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#06132966,transparent 70%);pointer-events:none}
+.editorial-hero .eyebrow{color:var(--accent-light)}
+.column-hero-content > p:last-child{color:#d6e0f0}
+.home-editorial{background:linear-gradient(180deg,#f3f7ff,#fff 55%)}
+.card-image-link{border-bottom:3px solid #477cd0}
+.insight-card:nth-child(3n+2) .card-image-link{border-bottom-color:#7a63bf}
+.insight-card:nth-child(3n+3) .card-image-link{border-bottom-color:#288798}
+.reading-link,.back-link{color:var(--accent)}
+.reading-link:hover,.back-link:hover{color:var(--accent-hover)}
+.insight-card h2 a:hover,.insight-card h3 a:hover,.news-item h2 a:hover,.article-neighbors a:hover strong{color:var(--accent)}
+.home-news-entry{padding:30px 32px;border:1px solid #dce5f4;background:linear-gradient(110deg,#edf4ff,#f5f0fc);border-left:3px solid #6b64c4}
+.button-dark-outline{border-color:var(--accent);color:var(--accent)}
+.button-dark-outline:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.news-item-label > span{color:#46558c;background:#eff0fa;padding:4px 10px;border-radius:3px}
+.article-category{color:var(--accent)}
+.article-category::before{content:"";width:25px;height:2px;background:linear-gradient(90deg,#3676df,#8c63d9);flex:none}
+.article-neighbors{border-color:#cfddf0}
+@media(max-width:700px){
+  .editorial-hero::after{background:linear-gradient(90deg,#061329c4,#06132977 60%,#06132922)}
+  .home-news-entry{padding:25px 22px}
 }
