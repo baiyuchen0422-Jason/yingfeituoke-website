@@ -229,3 +229,39 @@
   .editorial-hero::after{background:linear-gradient(90deg,#061329c4,#06132977 60%,#06132922)}
   .home-news-entry{padding:25px 22px}
 }
+
+/* Long-form editorial content, formulas and accessible comparison tables. */
+.article-body h2{font-size:25px;font-weight:500;line-height:1.65;margin:42px 0 20px;overflow-wrap:anywhere}
+.article-body h2 + p{margin-top:0}
+.article-body var{font-family:Georgia,"Times New Roman",serif;font-size:1.05em}
+.article-equation{margin-block:26px;padding:24px 20px;border-block:1px solid var(--line);background:#f7f8fa;text-align:center;font-size:24px;line-height:1.8;overflow-wrap:anywhere}
+.article-table-wrap{max-width:100%;overflow-x:auto;margin-block:28px;border:1px solid var(--line);overscroll-behavior-x:contain}
+.article-table-wrap:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.article-body table{width:100%;min-width:560px;border-collapse:collapse;font-size:16px;line-height:1.8}
+.article-body th,.article-body td{padding:14px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.article-body th{font-weight:500;background:#f2f4f7}
+.article-body tr:last-child td{border-bottom:0}
+figure.article-visual{margin-block:0}
+.article-visual figcaption{padding-top:14px;color:var(--muted);font-size:14px;line-height:1.9;max-width:850px}
+.article-publisher{overflow-wrap:anywhere}
+.collection-publisher{margin-top:-12px;margin-bottom:18px;font-size:14px;color:var(--muted)}
+
+/* News uses neutral editorial surfaces while retaining the shared site layout. */
+.page-news,.page-news-detail{--ink:#202226;--muted:#60656b;--line:#dedfe2;--accent:#33383f;--accent-hover:#111316;--accent-light:#e4e6e9;--navy:#101113}
+.page-news .editorial-hero::after{background:linear-gradient(90deg,#10111366,transparent 70%)}
+.page-news .column-hero-content > p:last-child{color:#d6dade}
+.page-news .primary-navigation a::after,.page-news-detail .primary-navigation a::after{background:#9da1a7}
+.page-news .dark-header .primary-navigation a:hover,.page-news .dark-header .primary-navigation a[aria-current]{color:#fff}
+.page-news .news-item-label > span{background:#f1f2f3;color:#5e6268}
+.page-news-detail .article-category::before{background:#8e9298}
+.page-news .site-footer,.page-news-detail .site-footer{background:#f3f4f4;border-color:#dedfe2}
+.page-news .footer-bottom,.page-news-detail .footer-bottom{color:#60656b;border-color:#d4d7d8}
+.page-news ::selection,.page-news-detail ::selection{background:#dfe2e5;color:#202226}
+@media(max-width:700px){
+  .article-body h2{font-size:22px;margin-top:34px;margin-bottom:18px}
+  .article-equation{font-size:21px;padding:20px 12px}
+  .article-body th,.article-body td{padding:12px 14px}
+  .article-visual figcaption{font-size:13px}
+  .collection-publisher{margin-top:-8px;line-height:1.8}
+  .page-news .editorial-hero::after{background:linear-gradient(90deg,#101113c4,#10111377 60%,#10111322)}
+}
