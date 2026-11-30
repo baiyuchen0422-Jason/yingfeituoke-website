@@ -1,47 +1,48 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <title>读懂热成像参数：分辨率、NETD、焦距与有效识别能力｜行业洞察｜迎飞拓科</title>
-  <meta name="description" content="热成像参数需要结合起来理解：分辨率描述采样规模，NETD描述噪声等效温差，焦距与像元尺寸共同影响角采样。本文通过明确假设的几何计算，说明视场、目标像素占用和识别任务之间的关系，并解释探测距离与实际辨认能力为何不能直接等同。">
-  <link rel="canonical" href="https://yingfeituoke.com/insights/thermal-imaging-key-specifications/">
-  <meta property="og:type" content="article">
-  <meta property="og:locale" content="zh_CN">
-  <meta property="og:site_name" content="迎飞拓科 / YINGFEITUOKE">
-  <meta property="og:title" content="读懂热成像参数：分辨率、NETD、焦距与有效识别能力｜行业洞察｜迎飞拓科">
-  <meta property="og:description" content="热成像参数需要结合起来理解：分辨率描述采样规模，NETD描述噪声等效温差，焦距与像元尺寸共同影响角采样。本文通过明确假设的几何计算，说明视场、目标像素占用和识别任务之间的关系，并解释探测距离与实际辨认能力为何不能直接等同。">
-  <meta property="og:url" content="https://yingfeituoke.com/insights/thermal-imaging-key-specifications/">
-  <meta property="og:image" content="https://yingfeituoke.com/assets/images/industry/thermal-white-hot.webp">
-  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/css/style.css">
-  <link rel="stylesheet" href="../../assets/css/editorial.css">
-  <script src="../../assets/js/main.js" defer></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "读懂热成像参数：分辨率、NETD、焦距与有效识别能力", "description": "热成像参数需要结合起来理解：分辨率描述采样规模，NETD描述噪声等效温差，焦距与像元尺寸共同影响角采样。本文通过明确假设的几何计算，说明视场、目标像素占用和识别任务之间的关系，并解释探测距离与实际辨认能力为何不能直接等同。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "zh-CN", "articleSection": "行业洞察", "image": "https://yingfeituoke.com/assets/images/industry/thermal-white-hot.webp", "mainEntityOfPage": "https://yingfeituoke.com/insights/thermal-imaging-key-specifications/", "publisher": {"@type": "Organization", "name": "合肥迎飞拓科技术有限公司", "url": "https://yingfeituoke.com/"}, "author": {"@type": "Organization", "name": "合肥迎飞拓科技术有限公司"}}</script>
-  <meta name="author" content="合肥迎飞拓科技术有限公司">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<title>读懂热成像参数：分辨率、NETD、焦距与有效识别能力｜行业洞察｜迎飞拓科</title>
+<meta content="热成像参数需要结合起来理解：分辨率描述采样规模，NETD描述噪声等效温差，焦距与像元尺寸共同影响角采样。本文通过明确假设的几何计算，说明视场、目标像素占用和识别任务之间的关系，并解释探测距离与实际辨认能力为何不能直接等同。" name="description"/>
+<link href="https://yingfeituoke.com/insights/thermal-imaging-key-specifications/" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="迎飞拓科 / YINGFEITUOKE" property="og:site_name"/>
+<meta content="读懂热成像参数：分辨率、NETD、焦距与有效识别能力｜行业洞察｜迎飞拓科" property="og:title"/>
+<meta content="热成像参数需要结合起来理解：分辨率描述采样规模，NETD描述噪声等效温差，焦距与像元尺寸共同影响角采样。本文通过明确假设的几何计算，说明视场、目标像素占用和识别任务之间的关系，并解释探测距离与实际辨认能力为何不能直接等同。" property="og:description"/>
+<meta content="https://yingfeituoke.com/insights/thermal-imaging-key-specifications/" property="og:url"/>
+<meta content="https://yingfeituoke.com/assets/images/industry/thermal-white-hot.webp" property="og:image"/>
+<link href="../../favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../../assets/css/style.css?v=20261130-ui3" rel="stylesheet"/>
+<link href="../../assets/css/editorial.css?v=20261130-ui3" rel="stylesheet"/>
+<script defer="" src="../../assets/js/main.js?v=20261130-ui3"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "读懂热成像参数：分辨率、NETD、焦距与有效识别能力", "description": "热成像参数需要结合起来理解：分辨率描述采样规模，NETD描述噪声等效温差，焦距与像元尺寸共同影响角采样。本文通过明确假设的几何计算，说明视场、目标像素占用和识别任务之间的关系，并解释探测距离与实际辨认能力为何不能直接等同。", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "zh-CN", "articleSection": "行业洞察", "image": "https://yingfeituoke.com/assets/images/industry/thermal-white-hot.webp", "mainEntityOfPage": "https://yingfeituoke.com/insights/thermal-imaging-key-specifications/", "publisher": {"@type": "Organization", "name": "合肥迎飞拓科技术有限公司", "url": "https://yingfeituoke.com/"}, "author": {"@type": "Organization", "name": "合肥迎飞拓科技术有限公司"}}</script>
+<meta content="合肥迎飞拓科技术有限公司" name="author"/>
 </head>
-<body class="page-insight-detail">
-  <a class="skip-link" href="#main">跳至主要内容</a>
-  <header class="site-header light-header">
-    <div class="container header-inner">
-      <a class="brand" href="../../" aria-label="迎飞拓科 / YINGFEITUOKE，返回首页"><img src="../../assets/images/logo.webp" width="2172" height="724" alt="迎飞拓科 / YINGFEITUOKE"></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" hidden><span class="menu-label">展开导航</span><span class="menu-icon" aria-hidden="true"></span></button>
-      <nav class="primary-navigation" id="primary-navigation" aria-label="主导航"><a href="../../">首页</a><a href="../../about/">关于我们</a><a href="../../technology/">技术发展</a><a href="../../insights/" aria-current="location">行业洞察</a><a href="../../news/">公司新闻</a></nav>
-    </div>
-  </header>
-  <main id="main" tabindex="-1">
-    <article class="reading-article">
-      <header class="article-header container"><a class="back-link" href="../">返回行业洞察</a><p class="article-category">热成像技术／参数解读</p><h1>读懂热成像参数：分辨率、NETD、焦距与有效识别能力</h1><div class="article-dates"><p>发布日期：<time datetime="2026-11-30">2026年11月30日</time></p><p class="article-publisher">发布单位：合肥迎飞拓科技术有限公司</p></div><p class="article-deck">热成像参数需要结合起来理解：分辨率描述采样规模，NETD描述噪声等效温差，焦距与像元尺寸共同影响角采样。本文通过明确假设的几何计算，说明视场、目标像素占用和识别任务之间的关系，并解释探测距离与实际辨认能力为何不能直接等同。</p></header>
-      <figure class="article-visual container"><img class="article-cover" src="../../assets/images/industry/thermal-white-hot.webp" width="1672" height="941" alt="白热模式下的人体与管道热源轮廓示意" fetchpriority="high"><figcaption>白热模式示意：较亮区域表示更强的相对辐射，不能据此读取绝对温度。</figcaption></figure>
-      <div class="article-body"><p>热成像设备的参数表通常包含分辨率、像元尺寸、NETD、焦距、F数和帧率等信息。这些指标分属不同环节，无法通过单独比较一个数值完成判断。理解配置时，应先确定观察对象和距离，再检查目标在画面中如何被采样、辐射差异能否从噪声中显现，以及连续输出是否符合使用方式。</p>
-<h2>分辨率描述采样规模，显示分辨率是另一层信息</h2>
+<body class="page-insight-detail" id="top">
+<a class="skip-link" href="#main">跳至主要内容</a>
+<div class="header-shell"><header class="site-header light-header">
+<div class="container header-inner">
+<a aria-label="迎飞拓科 / YINGFEITUOKE，返回首页" class="brand" href="../../"><img alt="迎飞拓科 / YINGFEITUOKE" height="724" src="../../assets/images/logo.webp" width="2172"/></a>
+<button aria-controls="primary-navigation" aria-expanded="false" class="menu-toggle" hidden="" type="button"><span class="menu-label">展开导航</span><span aria-hidden="true" class="menu-icon"></span></button>
+<nav aria-label="主导航" class="primary-navigation" id="primary-navigation"><a href="../../">首页</a><a href="../../about/">关于我们</a><a href="../../technology/">技术发展</a><a aria-current="location" href="../../insights/">行业洞察</a><a href="../../news/">公司新闻</a><a class="contact-link" href="../../about/#company-information">联系我们</a></nav>
+</div>
+</header></div>
+<main id="main" tabindex="-1">
+<article class="reading-article">
+<header class="article-header container"><a class="back-link" href="../">返回行业洞察</a><p class="article-category">热成像技术／参数解读</p><h1>读懂热成像参数：分辨率、NETD、焦距与有效识别能力</h1><div class="article-dates"><p>发布日期：<time datetime="2026-11-30">2026年11月30日</time></p><p class="article-publisher">发布单位：合肥迎飞拓科技术有限公司</p></div><p class="article-deck">热成像参数需要结合起来理解：分辨率描述采样规模，NETD描述噪声等效温差，焦距与像元尺寸共同影响角采样。本文通过明确假设的几何计算，说明视场、目标像素占用和识别任务之间的关系，并解释探测距离与实际辨认能力为何不能直接等同。</p></header>
+<figure class="article-visual container"><img alt="白热模式下的人体与管道热源轮廓示意" class="article-cover" fetchpriority="high" height="941" src="../../assets/images/industry/thermal-white-hot.webp" width="1672"/><figcaption>白热模式示意：较亮区域表示更强的相对辐射，不能据此读取绝对温度。</figcaption></figure>
+<div class="article-layout container"><aside class="article-toc"><details><summary>文章目录 <span aria-hidden="true">＋</span></summary><nav aria-label="文章目录"><ol><li><a href="#section-1">分辨率描述采样规模，显示分辨率是另一层信息</a></li><li><a href="#section-2">NETD用于描述灵敏度，需要连同条件阅读</a></li><li><a href="#section-3">焦距改变视场，也改变目标像素占用</a></li><li><a href="#section-4">探测、识别与更细特征判读需要分别确认</a></li></ol></nav></details></aside><div class="article-body"><p>热成像设备的参数表通常包含分辨率、像元尺寸、NETD、焦距、F数和帧率等信息。这些指标分属不同环节，无法通过单独比较一个数值完成判断。理解配置时，应先确定观察对象和距离，再检查目标在画面中如何被采样、辐射差异能否从噪声中显现，以及连续输出是否符合使用方式。</p>
+<h2 id="section-1" tabindex="-1">分辨率描述采样规模，显示分辨率是另一层信息</h2>
 <p>探测器分辨率表示原始阵列的像素数量，显示屏或输出文件可能具有不同尺寸。将较低分辨率的输入插值放大，可以让图像适配显示，却不自动增加原始采样得到的独立细节。比较设备时，应确认参数指向探测器、显示还是视频输出，避免把不同层面的数字放在一起排序。</p>
 <p>像元尺寸也需要与焦距共同考虑。相同焦距下，更小像元对应更细的角采样；相同像元尺寸下，更长焦距可使目标覆盖更多像素。实际细节还受到镜头传递、对焦和噪声限制，因此几何采样描述的是基础条件，不能单独作为识别能力的证明。</p>
-<h2>NETD用于描述灵敏度，需要连同条件阅读</h2>
+<h2 id="section-2" tabindex="-1">NETD用于描述灵敏度，需要连同条件阅读</h2>
 <p>噪声等效温差，即NETD，可理解为产生与时间噪声相当信号时所对应的温差量。数值通常以毫开尔文表示，在条件可比时，较低数值意味着更有利于分辨微弱辐射差异。30毫开尔文对应0.03开尔文的温差量，并不表示设备具备正负0.03摄氏度的绝对测温精度。</p>
 <p>比较NETD还应核实参考目标温度、镜头F数和处理条件，并区分探测器数据与整机结果。镜头透过、环境状态及图像处理都会参与最终表现，因此不能只根据一个灵敏度数字推导全部画质。低热对比场景的实测，能够补充参数表未直接展示的信息。</p>
-<h2>焦距改变视场，也改变目标像素占用</h2>
+<h2 id="section-3" tabindex="-1">焦距改变视场，也改变目标像素占用</h2>
 <p>对近似无畸变、远距离成像的几何模型，水平角视场可写为：</p>
 <div aria-label="水平角视场 θ h 约等于 2 乘以 arctan，括号内为探测器宽度 W 除以 2 倍焦距 f" class="article-equation" role="math"><var>θ</var><sub>h</sub> ≈ 2 arctan(<var>W</var> / (2<var>f</var>))</div>
 <p>其中，<var>W</var>为探测器有效宽度，<var>f</var>为焦距。小角度近似下，单像元瞬时视场约为 <var>p/f</var> 弧度，<var>p</var>为像元间距。由此可以估算特定距离上的几何采样尺度，但实际视场和细节应以镜头设计与测试为准。</p>
@@ -83,22 +84,24 @@
 </tbody>
 </table></div>
 <p>计算反映了一个明确的取舍：较短焦距覆盖更宽范围，较长焦距让同一目标占据更多像素。这不表示25毫米配置在所有应用中更好。需要快速扫描较大区域时，覆盖范围本身具有价值；需要观察小目标局部特征时，则应同时考察其像素占用和实际对比度。</p>
-<h2>探测、识别与更细特征判读需要分别确认</h2>
+<h2 id="section-4" tabindex="-1">探测、识别与更细特征判读需要分别确认</h2>
 <p>发现一个目标存在、判断其类别、进一步辨别具体特征，对信息量的要求不同。相关距离还受目标尺寸、姿态、背景和判读方法影响。基于像素要求的距离估计具有适用条件，自动分析可能需要与人工观察不同的像素规模。</p>
 <p>因此，上表中的像素数不构成某类目标的识别承诺，也不能直接换算成实际辨认距离。更有用的验证，是在明确目标和任务的前提下，检查不同距离、热对比和运动条件中的表现。帧率、延迟、视场与续航等指标，也应根据同一任务一起评价，使参数比较最终回到实际可获得的信息。</p>
+</div></div>
+<footer class="article-footer"><nav aria-label="相邻文章" class="article-neighbors"><a href="../radiometric-thermal-measurement/"><span>上一篇</span><strong>从热图到温度数据：红外测温的原理与误差来源</strong></a><div class="article-neighbor-empty"><span>下一篇</span><p>已是最新文章</p></div></nav><a class="back-link" href="../">返回行业洞察</a></footer>
+</article>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-top">
+<div><p class="footer-company">合肥迎飞拓科技术有限公司</p><p class="footer-brand" lang="en">YINGFEITUOKE</p></div>
+<div class="footer-contact"><span>联系电话</span><a href="tel:15397119585">15397119585</a></div>
 </div>
-      <footer class="article-footer"><nav class="article-neighbors" aria-label="相邻文章"><a href="../radiometric-thermal-measurement/"><span>上一篇</span><strong>从热图到温度数据：红外测温的原理与误差来源</strong></a><div class="article-neighbor-empty"><span>下一篇</span><p>已是最新文章</p></div></nav><a class="back-link" href="../">返回行业洞察</a></footer>
-    </article>
-  </main>
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div><p class="footer-company">合肥迎飞拓科技术有限公司</p><p class="footer-brand" lang="en">YINGFEITUOKE</p></div>
-        <div class="footer-contact"><span>联系电话</span><a href="tel:15397119585">15397119585</a></div>
-      </div>
-      <nav class="footer-navigation" aria-label="页脚导航"><a href="../../">首页</a><a href="../../about/">关于我们</a><a href="../../technology/">技术发展</a><a href="../../insights/" aria-current="location">行业洞察</a><a href="../../news/">公司新闻</a></nav>
-      <div class="footer-bottom"><p>© <span data-current-year>2026</span> 合肥迎飞拓科技术有限公司 版权所有</p><p>统一社会信用代码：<span class="credit-code">91340100MAK2H6K44N</span></p></div>
-    </div>
-  </footer>
-</body>
+<nav aria-label="页脚导航" class="footer-navigation"><a href="../../">首页</a><a href="../../about/">关于我们</a><a href="../../technology/">技术发展</a><a aria-current="location" href="../../insights/">行业洞察</a><a href="../../news/">公司新闻</a><a class="contact-link" href="../../about/#company-information">联系我们</a></nav>
+<div class="footer-bottom"><p>© <span data-current-year="">2026</span> 合肥迎飞拓科技术有限公司 版权所有</p><p>统一社会信用代码：<span class="credit-code">91340100MAK2H6K44N</span></p></div>
+</div>
+</footer>
+
+<a aria-label="返回顶部" class="back-to-top" href="#top"><span aria-hidden="true">↑</span><span class="visually-hidden">返回顶部</span></a>
+<div aria-label="文章阅读进度" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="reading-progress" hidden="" role="progressbar"><span></span></div></body>
 </html>
